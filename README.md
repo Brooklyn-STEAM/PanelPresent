@@ -65,6 +65,24 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Over Wi-Fi instead of USB: `adb connect <panel-ip>:5555` first.
 
+## Releasing
+
+Pushing a `v*` tag builds a signed release APK and publishes it as a GitHub release.
+
+The version lives in one place: `appVersionName` in `app/build.gradle.kts`. `versionCode` is
+derived from it (`1.2.3` becomes `10203`), and the workflow refuses to publish unless the tag
+matches that value exactly — first against the source, then against the version the built APK
+actually reports. So bump it in the commit you tag:
+
+```bash
+# edit appVersionName in app/build.gradle.kts to 1.2.3
+git commit -am "Release 1.2.3"
+git tag v1.2.3
+git push origin main --tags
+```
+
+A tag with a suffix, like `v1.2.0-rc1`, is published as a pre-release.
+
 ## Enabling the accessibility service
 
 The overlay only works once the service is enabled: Settings → Accessibility →
