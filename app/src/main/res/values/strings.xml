@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PanelPresent</string>
+    <string name="service_label">PanelPresent presentation window</string>
+    <string name="a11y_description">Used only to draw PanelPresent\'s presentation window on top of the panel\'s taskbar and status bar, which this panel\'s firmware will not let apps hide. It does not read screen content, and it takes no action on your behalf.</string>
+
+    <string name="url_hint">Page to present</string>
+    <string name="desktop_mode">Desktop mode (desktop browser user agent)</string>
+    <string name="present">Present</string>
+    <string name="stop">Stop</string>
+    <string name="save_site">Save</string>
+    <string name="saved_sites">Saved sites</string>
+    <string name="no_saved_sites">None yet. Type a URL above and tap Save.</string>
+    <string name="tb_exit">Exit</string>
+    <string name="tb_back">Back</string>
+    <string name="tb_refresh">Refresh</string>
+    <string name="tb_hide">Hide bar</string>
+    <string name="remove">\u2715</string>
+    <string name="open_a11y_settings">Open accessibility settings</string>
+    <string name="exit_hint">Tap a saved site to present it; long-press one to copy it into the box above.\n\nWhile presenting: hold the top-right corner for 1.5 seconds — a ring fills as you hold — or drag inward from that corner, to show the toolbar (Exit, Back, Refresh).</string>
+
+    <string name="status_ready">Accessibility service: enabled.</string>
+    <string name="status_disabled">Accessibility service: NOT enabled. Enable \"PanelPresent presentation window\" under Settings → Accessibility, then come back.</string>
+    <string name="status_showing">Overlay is showing. Hold the top-right corner for 1.5 s to close it.</string>
+    <string name="toast_not_enabled">Enable the PanelPresent accessibility service first.</string>
+    <string name="toast_no_url">Enter a URL first.</string>
+    <string name="toast_already_saved">That site is already saved.</string>
+</resources>
