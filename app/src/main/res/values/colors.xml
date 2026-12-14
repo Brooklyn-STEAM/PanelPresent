@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brooklyn STEAM Center palette. Core, then the secondary accents actually used here. -->
+<resources>
+    <color name="blue">#FF004BB6</color>
+    <color name="gray">#FFE6E6E6</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="medium_gray">#FF76777A</color>
+    <color name="ink_muted">#FF5C5D60</color>
+    <color name="red">#FFFF2D2D</color>
+    <color name="green">#FF2AD03D</color>
+
+    <!-- The adaptive icon's background layer is flat brand blue. -->
+    <color name="ic_launcher_background">#FF004BB6</color>
+</resources>

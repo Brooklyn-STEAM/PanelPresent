@@ -289,33 +289,36 @@ class PresentOverlayService : AccessibilityService() {
         val bar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(0xF0202124.toInt())
-            setPadding(dp(16), 0, dp(16), 0)
+            // A full-bleed brand-blue band: solid, so a page never ghosts through it, and square
+            // cornered because it runs to the screen edge.
+            setBackgroundColor(0xFF004BB6.toInt())
+            setPadding(dp(24), 0, dp(24), 0)
             // Swallow taps on the bar itself so they never reach the page underneath.
             isClickable = true
         }
 
-        bar.addView(toolbarButton(R.string.tb_exit) {
+        // Exit is the primary action, and sits as far as it can from the corner the reveal
+        // gesture was just released in.
+        bar.addView(toolbarButton(R.string.tb_exit, primary = true) {
             hide()
             returnToLauncher()
         })
         bar.addView(toolbarButton(R.string.tb_back) {
             webView?.let { if (it.canGoBack()) it.goBack() }
             scheduleToolbarHide()
-        })
+        }, spaced())
         bar.addView(toolbarButton(R.string.tb_refresh) {
             webView?.reload()
             scheduleToolbarHide()
-        })
+        }, spaced())
 
         bar.addView(
             TextView(this).apply {
                 text = webView?.url.orEmpty()
-                setTextColor(Color.WHITE)
-                textSize = 16f
+                Brand.body(this, 15f, Brand.white)
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.MIDDLE
-                setPadding(dp(24), 0, dp(24), 0)
+                setPadding(dp(32), 0, dp(32), 0)
             },
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         )
@@ -324,8 +327,29 @@ class PresentOverlayService : AccessibilityService() {
         return bar
     }
 
-    private fun toolbarButton(textRes: Int, onClick: () -> Unit) = Button(this).apply {
+    private fun spaced() = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+    ).apply { leftMargin = dp(12) }
+
+    /**
+     * White on blue, the reverse of the launcher's buttons: [primary] fills white with blue
+     * text, the rest are white outlines on the band.
+     */
+    private fun toolbarButton(
+        textRes: Int,
+        primary: Boolean = false,
+        onClick: () -> Unit
+    ) = Button(this).apply {
         text = getString(textRes)
+        Brand.display(this, 16f, if (primary) Brand.blue else Brand.white)
+        background = if (primary) {
+            Brand.fill(context, Brand.white, Brand.RADIUS_MD)
+        } else {
+            Brand.outline(context, 0x00000000, Brand.white, Brand.RADIUS_MD)
+        }
+        stateListAnimator = null
+        minHeight = dp(48)
+        setPadding(dp(24), 0, dp(24), 0)
         setOnClickListener { onClick() }
     }
 

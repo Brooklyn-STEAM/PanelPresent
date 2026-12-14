@@ -1,7 +1,15 @@
+<div align="center">
+
+<img src="docs/panelpresent-icon.svg" width="104" alt="">
+
 # PanelPresent
 
-A full-screen web viewer for Promethean ActivPanels running the XBH Android build, where no
-app is allowed to hide the taskbar.
+**A full-screen web viewer for Promethean ActivPanels running the XBH Android build, where no
+app is allowed to hide the taskbar.**
+
+<img src="docs/screenshot-launcher.png" width="880">
+
+</div>
 
 ## The problem
 
@@ -99,6 +107,12 @@ Two ways to bring in the toolbar, both starting in the **top-right corner**:
 - **Drag inward** — left, down, or diagonally — past 64 dp, which fires immediately. A short
   wobble or an outward flick does nothing.
 
+<img src="docs/screenshot-gesture.png" width="420" alt="The reveal ring part-filled in the top-right corner of a page">
+
+The ring is timed against the system clock rather than a `ValueAnimator`, because
+`animator_duration_scale` is not 1.0 on every panel — at 0.5 the hold would fire in half the
+time, and at 0.0 a bare tap would open the toolbar.
+
 | Control | Does |
 |---|---|
 | **Exit** | Closes the overlay and returns to the launcher |
@@ -106,6 +120,8 @@ Two ways to bring in the toolbar, both starting in the **top-right corner**:
 | **Refresh** | Reloads the current page |
 | *(middle)* | The current URL, read live from the WebView |
 | **Hide bar** | Dismisses the toolbar, leaving the page presenting |
+
+<img src="docs/screenshot-toolbar.png" width="100%" alt="The toolbar: a solid blue band across the top with Exit, Back, Refresh, the live URL, and Hide bar">
 
 The bar hides itself after 8 seconds without a tap; using any control restarts that countdown.
 While it's up, the corner hotspot is hidden so the two never fight over the same corner.
@@ -139,13 +155,39 @@ A reboot also clears it, since nothing re-shows the overlay on boot.
 
 ```
 app/src/main/java/org/brooklynsteam/panelpresent/
-  MainActivity.kt            launcher: URL field, saved sites, desktop toggle, status
-  PresentOverlayService.kt   the accessibility service, the overlay window, the toolbar
-  RevealHotspot.kt           the invisible corner target and its progress ring
-app/src/main/res/xml/
-  present_service.xml        accessibility service declaration
-  network_security_config.xml
+  MainActivity.kt              launcher: URL field, saved sites, desktop toggle, status
+  PresentOverlayService.kt     the accessibility service, the overlay window, the toolbar
+  RevealHotspot.kt             the invisible corner target and its progress ring
+  Brand.kt                     colour, type, radius and spacing, from the design system
+app/src/main/res/
+  drawable/ic_launcher_*.xml   the adaptive icon's foreground and monochrome layers
+  mipmap-anydpi-v26/           the adaptive icon
+  font/dosis_regular.ttf       display face
+  values/colors.xml            the palette
+  xml/present_service.xml      accessibility service declaration
+  xml/network_security_config.xml
+docs/                          logos and screenshots
 ```
 
 No third-party dependencies: plain `android.app.Activity` and framework views, no AndroidX, no
 AppCompat, no Compose. The launcher is built in code rather than from a layout XML.
+
+## Brand
+
+The interface follows the Brooklyn STEAM Center design system: brand blue `#004BB6`, Dosis for
+display type, the device's nearest Helvetica for running text, the fixed 6 / 12 / 16 / 24 dp
+corner radii, and borders instead of shadows. Display type is set in caps throughout, with one
+exception — the app's own name, because the capital in the middle of *PanelPresent* is doing
+work that upper-casing would destroy.
+
+The app icon is Lucide's `fullscreen` glyph (ISC licence) on the 108 dp Android adaptive grid,
+over a flat brand-blue background layer. Only its stroke weight is changed, from Lucide's UI
+weight to roughly 6 dp, which is what an icon this size needs. Dosis ships under the SIL Open
+Font License.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/steamctr-primary-white.svg">
+  <img src="docs/steamctr-primary-blue.svg" width="440" alt="Brooklyn STEAM Center">
+</picture>
+</div>

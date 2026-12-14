@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="PanelPresent">
+  <title>PanelPresent</title>
+  <rect width="108" height="108" rx="24" fill="#004BB6"/>
+  <g transform="translate(26 26) scale(2.33333)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3,7 V5 a2,2 0 0,1 2,-2 h2"/>
+    <path d="M17,3 h2 a2,2 0 0,1 2,2 v2"/>
+    <path d="M21,17 v2 a2,2 0 0,1 -2,2 h-2"/>
+    <path d="M7,21 H5 a2,2 0 0,1 -2,-2 v-2"/>
+    <path d="M8,8 H16 A1,1 0 0,1 17,9 V15 A1,1 0 0,1 16,16 H8 A1,1 0 0,1 7,15 V9 A1,1 0 0,1 8,8 Z"/>
+  </g>
+</svg>

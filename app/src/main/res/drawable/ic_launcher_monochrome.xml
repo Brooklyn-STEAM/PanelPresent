@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lucide "fullscreen" v1.91.0, ISC licensed (https://lucide.dev).
+  Path data is unmodified apart from the rounded rect, which is expressed as a path
+  because VectorDrawable has no <rect>. Only the stroke weight is ours.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="26"
+        android:translateY="26"
+        android:scaleX="2.33333"
+        android:scaleY="2.33333">
+        <path
+            android:pathData="M3,7 V5 a2,2 0 0,1 2,-2 h2"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M17,3 h2 a2,2 0 0,1 2,2 v2"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M21,17 v2 a2,2 0 0,1 -2,2 h-2"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M7,21 H5 a2,2 0 0,1 -2,-2 v-2"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8,8 H16 A1,1 0 0,1 17,9 V15 A1,1 0 0,1 16,16 H8 A1,1 0 0,1 7,15 V9 A1,1 0 0,1 8,8 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
