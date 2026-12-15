@@ -21,6 +21,18 @@
             </intent-filter>
         </activity>
 
+        <!--
+            Shortcut trampoline. Not exported: the launcher starts pinned shortcuts through
+            LauncherApps as this package, so nothing outside the app can hand it a URL.
+        -->
+        <activity
+            android:name=".PresentActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <service
             android:name=".PresentOverlayService"
             android:exported="true"

@@ -16,6 +16,9 @@
     <string name="tb_refresh">Refresh</string>
     <string name="tb_hide">Hide bar</string>
     <string name="remove">\u2715</string>
+    <string name="pin_to_home">Add to home</string>
+    <string name="toast_pinned">Asked the home screen to add \"%1$s\".</string>
+    <string name="toast_pin_unsupported">This home screen will not accept pinned shortcuts.</string>
     <string name="open_a11y_settings">Open accessibility settings</string>
     <string name="exit_hint">Tap a saved site to present it; long-press one to copy it into the box above.\n\nWhile presenting: hold the top-right corner for 1.5 seconds — a ring fills as you hold — or drag inward from that corner, to show the toolbar (Exit, Back, Refresh).</string>
 

@@ -40,6 +40,7 @@ reads nothing from the screen.
 
 - Presents one page at a time, full screen, over the taskbar and status bar.
 - A launcher screen with a URL field and a list of saved sites.
+- Home-screen shortcuts: pin a saved site and one tap presents it, skipping the launcher.
 - A toolbar you summon mid-presentation, with back, refresh and exit.
 - HTML5 and YouTube full-screen video.
 - Keeps the screen awake while presenting.
@@ -90,6 +91,24 @@ git push origin main --tags
 ```
 
 A tag with a suffix, like `v1.2.0-rc1`, is published as a pre-release.
+
+## Home-screen shortcuts
+
+**Add to home** on a saved site asks the launcher to pin it. Tapping the pinned icon goes
+straight to the overlay — the launcher screen never draws, because the shortcut targets a
+translucent trampoline activity that finishes before it lays anything out.
+
+Each shortcut carries its own copy of the desktop-mode setting, taken when it was pinned, so a
+pinned site keeps presenting the way it did on the day it was added.
+
+The trampoline is **not exported**. Pinned shortcuts are started by the launcher through
+`LauncherApps`, which launches them as this package, so no other app and no web link can hand
+the overlay a URL. Adding a `panelpresent://` scheme or verified App Links would change that,
+and would want a host allowlist first.
+
+If the accessibility service isn't bound when a shortcut is tapped — after a force-stop or a
+reinstall — the shortcut opens the launcher with the URL already in the box rather than
+failing on a blank screen.
 
 ## Enabling the accessibility service
 
@@ -158,6 +177,8 @@ app/src/main/java/org/brooklynsteam/panelpresent/
   MainActivity.kt              launcher: URL field, saved sites, desktop toggle, status
   PresentOverlayService.kt     the accessibility service, the overlay window, the toolbar
   RevealHotspot.kt             the invisible corner target and its progress ring
+  PresentActivity.kt           shortcut trampoline: URL in, overlay out, no UI
+  Shortcuts.kt                 pinned home-screen shortcuts and their generated icons
   Brand.kt                     colour, type, radius and spacing, from the design system
 app/src/main/res/
   drawable/ic_launcher_*.xml   the adaptive icon's foreground and monochrome layers

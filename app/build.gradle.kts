@@ -11,7 +11,7 @@ plugins {
  *
  * Format: MAJOR.MINOR.PATCH, with an optional pre-release suffix such as "1.2.0-rc1".
  */
-val appVersionName = "0.6.0"
+val appVersionName = "0.7.0"
 
 /**
  * Derived so there is only ever one number to maintain by hand: 1.2.3 becomes 10203. Ordering

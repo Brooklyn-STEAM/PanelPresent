@@ -137,6 +137,20 @@ class MainActivity : Activity() {
             insets
         }
         setContentView(scroll)
+        prefillFrom(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        prefillFrom(intent)
+    }
+
+    /** A shortcut that could not present hands its URL here rather than dying silently. */
+    private fun prefillFrom(intent: Intent?) {
+        intent?.getStringExtra(PresentActivity.EXTRA_URL)
+            ?.takeIf { it.isNotBlank() }
+            ?.let { urlField.setText(it) }
     }
 
     override fun onResume() {
@@ -272,6 +286,9 @@ class MainActivity : Activity() {
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.MIDDLE
             }
+            val pin = Brand.secondaryButton(button(R.string.pin_to_home) {
+                pinToHome(site)
+            })
             val remove = Brand.secondaryButton(button(R.string.remove) {
                 writeSites(savedSites().filter { it != site })
                 renderSites()
@@ -293,11 +310,34 @@ class MainActivity : Activity() {
                 addView(label, LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
                 ))
+                addView(pin, LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { rightMargin = Brand.space(this@MainActivity, 3) })
                 addView(remove)
             }
             sitesContainer.addView(card, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = Brand.space(this@MainActivity, 3) })
+        }
+    }
+
+    /**
+     * The home screen shows its own confirmation, so a true return only means the request was
+     * made. The desktop toggle is captured now and baked into the shortcut.
+     */
+    private fun pinToHome(site: String) {
+        if (!Shortcuts.supported(this)) {
+            toast(R.string.toast_pin_unsupported)
+            return
+        }
+        if (Shortcuts.pin(this, site, desktopMode.isChecked)) {
+            Toast.makeText(
+                this,
+                getString(R.string.toast_pinned, Shortcuts.label(site)),
+                Toast.LENGTH_SHORT
+            ).show()
+        } else {
+            toast(R.string.toast_pin_unsupported)
         }
     }
 

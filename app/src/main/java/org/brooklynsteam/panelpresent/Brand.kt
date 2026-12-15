@@ -54,7 +54,7 @@ object Brand {
 
     // ---- type --------------------------------------------------------------
 
-    private fun displayFace(context: Context): Typeface? =
+    fun displayTypeface(context: Context): Typeface? =
         runCatching { context.resources.getFont(R.font.dosis_regular) }.getOrNull()
 
     /**
@@ -70,7 +70,7 @@ object Brand {
         tracking: Float = 0.04f,
         caps: Boolean = true
     ) {
-        displayFace(view.context)?.let { view.typeface = it }
+        displayTypeface(view.context)?.let { view.typeface = it }
         view.isAllCaps = caps
         view.letterSpacing = tracking
         view.textSize = sizeSp
